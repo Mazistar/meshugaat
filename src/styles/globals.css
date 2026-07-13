@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Design system — token layer
+ * ---------------------------------------------------------------------------
+ * All raw values live in CSS custom properties, grouped by theme.
+ * Light is the only active theme. The dark block below is fully wired
+ * (flip `data-theme` on <html> to "dark") but intentionally unused for now.
+ * ------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  /* Surfaces */
+  --color-paper: #faf9f6; /* page background — warm off-white */
+  --color-surface: #f2f0ea; /* raised cards / alternate sections */
+
+  /* Ink */
+  --color-ink: #1c1b18; /* primary text */
+  --color-ink-soft: #57534b; /* secondary text */
+  --color-ink-faint: #8c877c; /* captions, metadata */
+
+  /* Structure */
+  --color-line: #e6e3da; /* hairline borders */
+  --color-accent: #8a7a63; /* warm taupe — links, focus, small details */
+}
+
+[data-theme="dark"] {
+  /* Infrastructure only — not enabled. */
+  --color-paper: #161512;
+  --color-surface: #201e1a;
+  --color-ink: #ece9e2;
+  --color-ink-soft: #b3ada1;
+  --color-ink-faint: #7d786d;
+  --color-line: #2e2b25;
+  --color-accent: #a99a82;
+}
+
+/* Dark variant hook for Tailwind (`dark:` utilities), keyed to data-theme. */
+@custom-variant dark ([data-theme="dark"] &);
+
+@theme inline {
+  /* Colors — semantic names only; components never use raw hex. */
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-line: var(--color-line);
+  --color-accent: var(--color-accent);
+
+  /* Typography */
+  --font-serif: var(--font-frank-ruhl), "Frank Ruhl Libre", Georgia, serif;
+  --font-sans: var(--font-heebo), "Heebo", -apple-system, sans-serif;
+
+  /* Type scale — editorial, generous */
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display--line-height: 1.08;
+  --text-title: clamp(1.9rem, 4vw, 3rem);
+  --text-title--line-height: 1.15;
+  --text-subtitle: clamp(1.35rem, 2.5vw, 1.75rem);
+  --text-subtitle--line-height: 1.3;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.7;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.85;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  /* Spacing rhythm — whitespace is the primary design element */
+  --spacing-section: clamp(6rem, 14vh, 10rem);
+  --spacing-section-lg: clamp(9rem, 22vh, 15rem);
+
+  /* Layout */
+  --container-prose-col: 42rem;
+  --container-page-col: 70rem;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-accent);
+  outline-offset: 3px;
+}
