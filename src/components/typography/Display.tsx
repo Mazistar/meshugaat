@@ -17,7 +17,7 @@ export function Display({
   return (
     <Tag
       className={cn(
-        "font-serif text-display font-light tracking-tight text-ink text-balance",
+        "font-serif text-display font-medium tracking-tight text-ink text-balance",
         className,
       )}
     >

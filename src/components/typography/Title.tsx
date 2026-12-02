@@ -16,7 +16,7 @@ export function Title({
   return (
     <Tag
       className={cn(
-        "font-serif text-title font-light tracking-tight text-ink text-balance",
+        "font-serif text-title font-medium tracking-tight text-ink text-balance",
         className,
       )}
     >

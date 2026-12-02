@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * TextLink — the site's only call-to-action style.
- * No buttons: a quiet underlined link, in the spirit of Aesop.
+ * TextLink — a soft, rounded call to action.
  */
 export function TextLink({
   href,
@@ -19,7 +18,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "inline-block border-b border-ink pb-1 text-body text-ink transition-opacity duration-300 hover:opacity-60",
+        "inline-flex min-h-12 items-center justify-center rounded-[var(--radius-card)] border border-line bg-accent px-7 py-3 text-body font-medium text-paper shadow-soft transition-colors duration-300 hover:bg-accent-hover focus-visible:bg-accent-hover",
         className,
       )}
     >

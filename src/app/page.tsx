@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Display, Eyebrow, Lead, Title, Body, Quote } from "@/components/typography";
@@ -31,25 +32,61 @@ export default function HomePage() {
 
       {/* The story — a single doorway inward. */}
       <Section>
-        <Container width="prose">
-          <Eyebrow>הסיפור שלי</Eyebrow>
-          <Title className="mt-6">[כותרת קצרה על הסיפור]</Title>
-          <Body className="mt-6">[שתיים־שלוש שורות — טעימה מהסיפור, לא יותר]</Body>
-          <TextLink href="/my-story" className="mt-10">
-            לקריאת הסיפור
-          </TextLink>
+        <Container>
+          <div className="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
+            <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-[var(--radius-card)] shadow-soft md:mx-0">
+              <Image
+                src="/images/mazi-with-meshugaat.png"
+                alt="מזל טוב סולומון מחזיקה את הספר משוגעת"
+                width={1054}
+                height={1492}
+                className="h-auto w-full object-cover"
+                sizes="(min-width: 768px) 36vw, 90vw"
+              />
+            </div>
+
+            <div>
+              <Eyebrow>הסיפור שלי</Eyebrow>
+              <Title className="mt-6">[כותרת קצרה על הסיפור]</Title>
+              <Body className="mt-6">[שתיים־שלוש שורות — טעימה מהסיפור, לא יותר]</Body>
+              <TextLink href="/my-story" className="mt-10">
+                לקריאת הסיפור
+              </TextLink>
+            </div>
+          </div>
         </Container>
       </Section>
 
       {/* The book. */}
-      <Section className="bg-surface">
-        <Container width="prose">
-          <Eyebrow>הספר</Eyebrow>
-          <Title className="mt-6">[שם הספר]</Title>
-          <Body className="mt-6">[שורה או שתיים על הספר]</Body>
-          <TextLink href="/book" className="mt-10">
-            אל הספר
-          </TextLink>
+      <Section>
+        <Container>
+          <div className="grid items-center gap-12 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface p-8 shadow-soft sm:p-12 md:grid-cols-[1fr_0.72fr] md:gap-20 lg:p-16">
+            <div>
+              <Eyebrow>הספר</Eyebrow>
+              <Title className="mt-6">משוגעת</Title>
+              <Lead className="mt-6">
+                סיפור על אישה שמתפרקת ובוחרת לאהוב את עצמה בחזרה.
+              </Lead>
+              <Body className="mt-6">
+                דרך עולם חדש של אהבות, תשוקה ויחסים לא צפויים, היא חוזרת למקום
+                שממנו התרחקה יותר מכול — אל הגוף שלה.
+              </Body>
+              <TextLink href="/book" className="mt-10">
+                להכיר את הספר
+              </TextLink>
+            </div>
+
+            <div className="mx-auto w-full max-w-[18rem] overflow-hidden rounded-[var(--radius-control)] shadow-soft md:order-first">
+              <Image
+                src="/images/meshugaat-book-cover.png"
+                alt="כריכת הספר משוגעת מאת מזל טוב סולומון"
+                width={641}
+                height={910}
+                className="h-auto w-full"
+                sizes="(min-width: 768px) 24vw, 65vw"
+              />
+            </div>
+          </div>
         </Container>
       </Section>
 

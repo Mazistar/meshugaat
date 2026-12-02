@@ -14,7 +14,7 @@ export function Subtitle({
   className?: string;
 }) {
   return (
-    <Tag className={cn("font-serif text-subtitle text-ink text-balance", className)}>
+    <Tag className={cn("font-serif text-subtitle font-medium text-ink text-balance", className)}>
       {children}
     </Tag>
   );

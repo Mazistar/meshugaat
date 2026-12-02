@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
+import { Assistant, Frank_Ruhl_Libre } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/lib/site";
@@ -7,15 +7,15 @@ import "@/styles/globals.css";
 
 const frankRuhl = Frank_Ruhl_Libre({
   subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "700"],
   variable: "--font-frank-ruhl",
   display: "swap",
 });
 
-const heebo = Heebo({
+const assistant = Assistant({
   subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-heebo",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-assistant",
   display: "swap",
 });
 
@@ -48,7 +48,7 @@ export default function RootLayout({
       lang="he"
       dir="rtl"
       data-theme="light"
-      className={`${frankRuhl.variable} ${heebo.variable}`}
+      className={`${frankRuhl.variable} ${assistant.variable}`}
     >
       <body className="flex min-h-svh flex-col">
         <Header />

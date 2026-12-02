@@ -16,7 +16,13 @@ export type Essay = {
   title: string;
   excerpt: string;
   date: string; // ISO 8601
+  body: EssayBlock[];
 };
+
+export type EssayBlock =
+  | { type: "heading"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "standalone"; text: string };
 
 export type Meditation = {
   slug: string;

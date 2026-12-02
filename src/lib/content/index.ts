@@ -1,4 +1,4 @@
-import type { Essay, Meditation, PageContent } from "./types";
+import type { Essay, EssayBlock, Meditation, PageContent } from "./types";
 import { essays, meditations, pages } from "./placeholder-data";
 
 /**
@@ -17,8 +17,12 @@ export async function getEssays(): Promise<Essay[]> {
   return essays;
 }
 
+export async function getEssay(slug: string): Promise<Essay | null> {
+  return essays.find((essay) => essay.slug === slug) ?? null;
+}
+
 export async function getMeditations(): Promise<Meditation[]> {
   return meditations;
 }
 
-export type { Essay, Meditation, PageContent };
+export type { Essay, EssayBlock, Meditation, PageContent };
